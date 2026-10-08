@@ -1,0 +1,241 @@
+<!-- Navbar -->
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-xs">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <!-- Logo -->
+    <a routerLink="/home" class="flex items-center gap-3 group">
+      <div
+        class="w-11 h-11 bg-teal-600 rounded-xl flex items-center justify-center text-white text-xl shadow-md shadow-teal-600/20 group-hover:bg-teal-700 transition"
+      >
+        <i class="fa-solid fa-hospital"></i>
+      </div>
+      <div>
+        <span class="text-xl font-bold tracking-tight text-slate-900"
+          >{{ _brand_name.slice(0, 3)
+          }}<span class="text-teal-600">{{ _brand_name.slice(4, 10) }}</span></span
+        >
+        <span class="block text-[10px] uppercase font-semibold tracking-wider text-slate-400"
+          >Advanced Health Center</span
+        >
+      </div>
+    </a>
+
+    <div class="flex space-x-3">
+      <!-- Desktop Nav Links -->
+      <div class="relative sm:inline-block text-left hidden">
+        <!-- Trigger Button (Hidden when _isOpen() is true) -->
+        @if (!_isOpen()) {
+          <button
+            (click)="_isOpen.update((prev) => !prev)"
+            type="button"
+            class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-medium text-sm px-4 py-2.5 rounded-xl shadow-md transition"
+          >
+            <i class="fa-solid fa-bars"></i> Menu
+          </button>
+        } @else {
+          <!-- Optional Close/Toggle Button when menu is open -->
+          <button
+            (click)="_isOpen.update((prev) => !prev)"
+            type="button"
+            class="inline-flex items-center gap-2 bg-slate-700 hover:bg-slate-800 text-white font-medium text-sm px-4 py-2.5 rounded-xl shadow-md transition"
+          >
+            <i class="fa-solid fa-xmark"></i> Menu
+          </button>
+        }
+
+        <!-- Dropdown List View -->
+        @if (_isOpen()) {
+          <div
+            class="absolute right-0 mt-2 w-56 bg-white rounded-2xl border border-slate-200 sm:shadow-xl overflow-hidden z-50 divide-y divide-slate-100"
+          >
+            <div class="px-4 py-2.5 bg-slate-50 flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400"
+                >Navigation</span
+              >
+              <span
+                class="text-[10px] font-semibold bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full"
+                >6 Items</span
+              >
+            </div>
+
+            <nav class="divide-y divide-slate-100">
+              <a
+                routerLink="appointments"
+                (click)="_isOpen.update((prev) => !prev)"
+                class="flex items-center justify-between px-4 py-3 text-sm font-medium text-slate-700 hover:bg-teal-50/60 hover:text-teal-600 transition group capitalize"
+              >
+                <span class="flex items-center gap-2.5">
+                  <i
+                    class="fa-solid fa-calendar-check text-slate-400 group-hover:text-teal-600 transition"
+                  ></i>
+                  appointments
+                </span>
+              </a>
+              <a
+                routerLink="doctors"
+                (click)="_isOpen.update((prev) => !prev)"
+                class="flex items-center justify-between px-4 py-3 text-sm font-medium text-slate-700 hover:bg-teal-50/60 hover:text-teal-600 transition group capitalize"
+              >
+                <span class="flex items-center gap-2.5">
+                  <i
+                    class="fa-solid fa-user-doctor text-slate-400 group-hover:text-teal-600 transition"
+                  ></i>
+                  doctors
+                </span>
+              </a>
+              <a
+                routerLink="doctor-schedules"
+                (click)="_isOpen.update((prev) => !prev)"
+                class="flex items-center justify-between px-4 py-3 text-sm font-medium text-slate-700 hover:bg-teal-50/60 hover:text-teal-600 transition group capitalize"
+              >
+                <span class="flex items-center gap-2.5">
+                  <i
+                    class="fa-solid fa-clock text-slate-400 group-hover:text-teal-600 transition"
+                  ></i>
+                  doctor-schedules
+                </span>
+              </a>
+              <a
+                routerLink="medical-records"
+                (click)="_isOpen.update((prev) => !prev)"
+                class="flex items-center justify-between px-4 py-3 text-sm font-medium text-slate-700 hover:bg-teal-50/60 hover:text-teal-600 transition group capitalize"
+              >
+                <span class="flex items-center gap-2.5">
+                  <i
+                    class="fa-solid fa-file-medical text-slate-400 group-hover:text-teal-600 transition"
+                  ></i>
+                  medical-records
+                </span>
+              </a>
+              <a
+                routerLink="specializations"
+                (click)="_isOpen.update((prev) => !prev)"
+                class="flex items-center justify-between px-4 py-3 text-sm font-medium text-slate-700 hover:bg-teal-50/60 hover:text-teal-600 transition group capitalize"
+              >
+                <span class="flex items-center gap-2.5">
+                  <i
+                    class="fa-solid fa-stethoscope text-slate-400 group-hover:text-teal-600 transition"
+                  ></i>
+                  specializations
+                </span>
+              </a>
+              <a
+                routerLink="users"
+                (click)="_isOpen.update((prev) => !prev)"
+                class="flex items-center justify-between px-4 py-3 text-sm font-medium text-slate-700 hover:bg-teal-50/60 hover:text-teal-600 transition group capitalize"
+              >
+                <span class="flex items-center gap-2.5">
+                  <i
+                    class="fa-solid fa-users text-slate-400 group-hover:text-teal-600 transition"
+                  ></i>
+                  users
+                </span>
+              </a>
+              <hr class="h-0.5 bg-rose-600" />
+              <a
+                (click)="logout()"
+                class="flex items-center cursor-pointer justify-between px-4 py-3 text-sm font-medium text-rose-700 hover:bg-rose-50/60 hover:text-rose-600 transition group capitalize"
+              >
+                <span class="flex items-center gap-2.5">
+                  <i
+                    class="fa-solid fa-right-from-bracket text-rose-400 group-hover:text-rose-600 transition"
+                  ></i>
+                  Logout
+                </span>
+              </a>
+            </nav>
+          </div>
+        }
+      </div>
+      <!-- Action Button -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a
+          routerLink="/appointments"
+          class="bg-teal-600 hover:bg-teal-700 text-white font-medium text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-teal-600/20 transition flex items-center gap-2"
+        >
+          <i class="fa-solid fa-calendar-check"></i> Book Now
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        (click)="_isOpen.update((prev) => !prev)"
+        class="md:hidden text-slate-600 hover:text-teal-600 text-xl p-2 focus:outline-hidden"
+      >
+        <i [class]="_isOpen() ? 'fa-solid fa-remove' : 'fa-solid fa-bars'"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (_isOpen()) {
+    <div class="md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-5 space-y-3 shadow-xl">
+      <!-- Grid Links View with Icons -->
+      <div class="grid grid-cols-1 gap-2 pt-1">
+        <a
+          routerLink="appointments"
+          (click)="_isOpen.update((prev) => !prev)"
+          class="flex items-center gap-2.5 p-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-50 hover:bg-teal-50 hover:text-teal-600 transition capitalize"
+        >
+          <i class="fa-solid fa-calendar-check text-slate-400"></i>
+          appointments
+        </a>
+
+        <a
+          routerLink="doctors"
+          (click)="_isOpen.update((prev) => !prev)"
+          class="flex items-center gap-2.5 p-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-50 hover:bg-teal-50 hover:text-teal-600 transition capitalize"
+        >
+          <i class="fa-solid fa-user-doctor text-slate-400"></i>
+          doctors
+        </a>
+
+        <a
+          routerLink="doctor-schedules"
+          (click)="_isOpen.update((prev) => !prev)"
+          class="flex items-center gap-2.5 p-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-50 hover:bg-teal-50 hover:text-teal-600 transition capitalize"
+        >
+          <i class="fa-solid fa-clock text-slate-400"></i>
+          doctor-schedules
+        </a>
+
+        <a
+          routerLink="medical-records"
+          (click)="_isOpen.update((prev) => !prev)"
+          class="flex items-center gap-2.5 p-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-50 hover:bg-teal-50 hover:text-teal-600 transition capitalize"
+        >
+          <i class="fa-solid fa-file-medical text-slate-400"></i>
+          medical-records
+        </a>
+
+        <a
+          routerLink="specializations"
+          (click)="_isOpen.update((prev) => !prev)"
+          class="flex items-center gap-2.5 p-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-50 hover:bg-teal-50 hover:text-teal-600 transition capitalize"
+        >
+          <i class="fa-solid fa-stethoscope text-slate-400"></i>
+          specializations
+        </a>
+
+        <a
+          routerLink="users"
+          (click)="_isOpen.update((prev) => !prev)"
+          class="flex items-center gap-2.5 p-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-50 hover:bg-teal-50 hover:text-teal-600 transition capitalize"
+        >
+          <i class="fa-solid fa-users text-slate-400"></i>
+          users
+        </a>
+      </div>
+
+      <!-- Action Button -->
+      <div class="pt-2">
+        <a
+          routerLink="/appointments"
+          (click)="_isOpen.update((prev) => !prev)"
+          class="flex items-center justify-center gap-2 w-full text-center bg-teal-600 hover:bg-teal-700 text-white font-medium py-3 rounded-xl shadow-md transition text-sm"
+        >
+          <i class="fa-solid fa-calendar-plus"></i> Book Appointment
+        </a>
+      </div>
+    </div>
+  }
+</header>

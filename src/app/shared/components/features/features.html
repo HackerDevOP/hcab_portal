@@ -1,0 +1,21 @@
+<section class="py-12 bg-white border-y border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      @for (feature of features; track $index) {
+        <div class="flex items-start gap-4">
+          <div
+            class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl shrink-0"
+          >
+            <i [class]="feature.icon"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">{{ feature.name.toUpperCase() }}</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              {{ feature.details }}
+            </p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

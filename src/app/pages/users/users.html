@@ -1,0 +1,251 @@
+<div class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased p-4 sm:p-6 lg:p-8">
+  <div class="max-w-7xl mx-auto space-y-6">
+    <!-- Header -->
+    <div
+      class="flex flex-col sm:flex-row sm:items-center justify-between bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-xs gap-4"
+    >
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">User Management Dashboard</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <span
+          class="text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1.5 rounded-xl border border-teal-100"
+        >
+          Total Users: <strong>{{userService.loadUsers().length}}</strong>
+        </span>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT: Form (Create / Edit User) -->
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs p-6">
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div
+              class="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-sm"
+            >
+              +
+            </div>
+            <h2 class="font-bold text-slate-900 text-base">Create / Edit User</h2>
+          </div>
+        </div>
+
+        <form (click)="onSubmit($event)" class="space-y-4" novalidate>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="firstName" class="relative">
+                <input
+                  [formField]="userForm.firstName"
+                  type="text"
+                  id="firstName"
+                  placeholder=""
+                  class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+                />
+                <span
+                  class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
+                >
+                  First Name
+                </span>
+              </label>
+            </div>
+            <div>
+              <label for="lastName" class="relative">
+                <input
+                  [formField]="userForm.lastName"
+                  type="text"
+                  id="lastName"
+                  placeholder=""
+                  class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+                />
+                <span
+                  class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
+                >
+                  Last Name
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="email" class="relative">
+              <input
+                [formField]="userForm.email"
+                type="email"
+                id="email"
+                placeholder=""
+                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+              />
+              <span
+                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
+              >
+                Email
+              </span>
+            </label>
+          </div>
+
+          <div>
+            <label for="password" class="relative">
+              <input
+                [formField]="userForm.password"
+                type="password"
+                id="password"
+                placeholder=""
+                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+              />
+              <span
+                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
+              >
+                Password
+              </span>
+            </label>
+          </div>
+
+          <div>
+            <label for="PhoneNumber" class="relative">
+              <input
+                [formField]="userForm.phoneNumber"
+                type="tel"
+                id="PhoneNumber"
+                placeholder=""
+                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+              />
+              <span
+                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
+              >
+                Phone Number
+              </span>
+            </label>
+          </div>
+          <div class="pt-2 flex gap-3">
+            <button
+              class="group cursor-pointer inline-flex items-center gap-4 rounded-full border border-indigo-600 bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none"
+              type="submit"
+            >
+              Register
+              <span
+                class="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 transition-transform group-hover:rotate-180"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </span>
+            </button>
+            <button
+              (click)="onClear()"
+              class="group cursor-pointer inline-flex items-center gap-4 rounded-full border border-rose-600 bg-rose-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-700 focus-visible:ring-4 focus-visible:ring-rose-200 focus-visible:outline-none"
+              type="submit"
+            >
+              <span>Clear</span>
+
+              <span
+                class="grid size-8 shrink-0 place-items-center rounded-full bg-white/50 transition-transform group-hover:translate-x-2"
+              >
+                <i class="fa-solid fa-trash"></i>
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RIGHT: Static Table List -->
+      <div
+        class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
+      >
+        <div
+          class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50"
+        >
+          <h3 class="font-bold text-slate-900 text-sm">User Directory</h3>
+          <input
+            type="text"
+            placeholder="Filter users..."
+            class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500 w-48 sm:w-64"
+          />
+        </div>
+
+        <div class="max-h-1vh overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr
+                class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+              >
+                <th class="py-3 px-4">User</th>
+                <th class="py-3 px-4">Contact</th>
+                <th class="py-3 px-4 text-center">Role</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+              @for (user of userService.loadUsers(); track user.userId) {
+                <!-- Row 1 -->
+                <tr class="hover:bg-slate-50/60 transition">
+                  <td class="py-3.5 px-4">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-9 h-9 rounded-xl uppercase bg-teal-100 text-teal-700 font-bold flex items-center justify-center text-xs shrink-0"
+                      >
+                        {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+                      </div>
+                      <div>
+                        <p
+                          class="font-bold hover:underline cursor-pointer text-slate-900 capitalize"
+                        >
+                          {{ user.firstName }} {{ user.lastName }}
+                        </p>
+                        <p
+                          [class]="
+                            user.isActive
+                              ? 'text-xs text-emerald-400 font-mono'
+                              : 'text-xs text-rose-400 font-mono'
+                          "
+                        >
+                          {{ user.isActive ? 'Active' : 'InActive' }}
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <p class="text-slate-700">{{ user.email }}</p>
+                    <p class="text-xs text-slate-400">{{ user.createdAt | date: 'short' }}</p>
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    @if (user.role.toLocaleLowerCase().includes('patient')) {
+                      <span
+                        class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-teal-50 text-teal-700 capitalize border-teal-100"
+                      >
+                        {{ user.role }}
+                      </span>
+                    }
+                    @if (user.role.toLocaleLowerCase().includes('doctor')) {
+                      <span
+                        class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-blue-50 text-blue-700 capitalize border-blue-100"
+                      >
+                        {{ user.role }}
+                      </span>
+                    }
+                    @if (user.role.toLocaleLowerCase().includes('admin')) {
+                      <span
+                        class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-rose-50 text-rose-700 capitalize border-rose-100"
+                      >
+                        {{ user.role }}
+                      </span>
+                    }
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="flex items-center justify-end gap-2">
+                      <button
+                        (click)="delete(user.userId)"
+                        type="button"
+                        class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

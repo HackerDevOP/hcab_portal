@@ -1,0 +1,216 @@
+<div class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased p-4 sm:p-6 lg:p-8">
+  <div class="max-w-7xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-xs gap-4">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">Appointment Management</h1>
+        <p class="text-xs text-slate-500">Schedule, assign, and manage clinical consultations (IAppointmentReq CRUD)</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1.5 rounded-xl border border-teal-100">
+          Total Appointments: <strong>4</strong>
+        </span>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT: Form (Create / Edit Appointment) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-6">
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-sm">
+              +
+            </div>
+            <h2 class="font-bold text-slate-900 text-base">Book / Edit Appointment</h2>
+          </div>
+          <span class="text-xs text-slate-400 font-medium font-mono">IAppointmentReq</span>
+        </div>
+
+        <form class="space-y-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Appointment ID <span class="text-red-500">*</span></label>
+            <input type="text" placeholder="APT-1049" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Patient ID <span class="text-red-500">*</span></label>
+              <input type="text" placeholder="PAT-892" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Doctor ID <span class="text-red-500">*</span></label>
+              <input type="text" placeholder="DOC-012" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Appointment Date <span class="text-red-500">*</span></label>
+            <input type="date" value="2026-10-15" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Start Time <span class="text-red-500">*</span></label>
+              <input type="time" value="09:00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">End Time <span class="text-red-500">*</span></label>
+              <input type="time" value="09:30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+          </div>
+
+          <div class="pt-2 flex gap-3">
+            <button type="button" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-medium py-3 rounded-xl shadow-sm transition text-sm">
+              Confirm Booking
+            </button>
+            <button type="reset" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium px-4 py-3 rounded-xl transition text-sm">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RIGHT: Static Table List -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+          <h3 class="font-bold text-slate-900 text-sm">Appointments Schedule</h3>
+          <input type="text" placeholder="Filter by Appointment, Doctor, Patient..." class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500 w-48 sm:w-64">
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Appointment ID</th>
+                <th class="py-3 px-4">Patient & Doctor</th>
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-4">Time Window</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+              <!-- Appointment 1 -->
+              <tr class="hover:bg-slate-50/60 transition">
+                <td class="py-3.5 px-4 align-top">
+                  <span class="font-bold font-mono text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md inline-block">
+                    APT-1049
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <p class="text-xs text-slate-500">Patient: <span class="font-mono font-semibold text-slate-800">PAT-892</span></p>
+                  <p class="text-xs text-slate-500 mt-0.5">Doctor: <span class="font-mono font-semibold text-teal-700">DOC-012</span></p>
+                </td>
+                <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                  <p class="font-semibold text-slate-900 text-xs">Oct 15, 2026</p>
+                  <span class="text-[10px] text-slate-400 font-mono">2026-10-15</span>
+                </td>
+                <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                  <p class="font-semibold text-slate-900 text-xs">09:00 - 09:30</p>
+                  <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md inline-block mt-0.5">
+                    30 mins
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-right align-top w-24">
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition">Edit</button>
+                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition">Delete</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Appointment 2 -->
+              <tr class="hover:bg-slate-50/60 transition">
+                <td class="py-3.5 px-4 align-top">
+                  <span class="font-bold font-mono text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md inline-block">
+                    APT-1082
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <p class="text-xs text-slate-500">Patient: <span class="font-mono font-semibold text-slate-800">PAT-341</span></p>
+                  <p class="text-xs text-slate-500 mt-0.5">Doctor: <span class="font-mono font-semibold text-teal-700">DOC-005</span></p>
+                </td>
+                <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                  <p class="font-semibold text-slate-900 text-xs">Oct 16, 2026</p>
+                  <span class="text-[10px] text-slate-400 font-mono">2026-10-16</span>
+                </td>
+                <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                  <p class="font-semibold text-slate-900 text-xs">10:15 - 11:00</p>
+                  <span class="text-xs font-medium text-blue-700 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-md inline-block mt-0.5">
+                    45 mins
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-right align-top w-24">
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition">Edit</button>
+                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition">Delete</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Appointment 3 -->
+              <tr class="hover:bg-slate-50/60 transition">
+                <td class="py-3.5 px-4 align-top">
+                  <span class="font-bold font-mono text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md inline-block">
+                    APT-1120
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <p class="text-xs text-slate-500">Patient: <span class="font-mono font-semibold text-slate-800">PAT-619</span></p>
+                  <p class="text-xs text-slate-500 mt-0.5">Doctor: <span class="font-mono font-semibold text-teal-700">DOC-018</span></p>
+                </td>
+                <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                  <p class="font-semibold text-slate-900 text-xs">Oct 17, 2026</p>
+                  <span class="text-[10px] text-slate-400 font-mono">2026-10-17</span>
+                </td>
+                <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                  <p class="font-semibold text-slate-900 text-xs">14:00 - 14:30</p>
+                  <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md inline-block mt-0.5">
+                    30 mins
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-right align-top w-24">
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition">Edit</button>
+                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition">Delete</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Appointment 4 -->
+              <tr class="hover:bg-slate-50/60 transition">
+                <td class="py-3.5 px-4 align-top">
+                  <span class="font-bold font-mono text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md inline-block">
+                    APT-1144
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 align-top">
+                  <p class="text-xs text-slate-500">Patient: <span class="font-mono font-semibold text-slate-800">PAT-105</span></p>
+                  <p class="text-xs text-slate-500 mt-0.5">Doctor: <span class="font-mono font-semibold text-teal-700">DOC-023</span></p>
+                </td>
+                <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                  <p class="font-semibold text-slate-900 text-xs">Oct 18, 2026</p>
+                  <span class="text-[10px] text-slate-400 font-mono">2026-10-18</span>
+                </td>
+                <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                  <p class="font-semibold text-slate-900 text-xs">16:30 - 17:00</p>
+                  <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md inline-block mt-0.5">
+                    30 mins
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-right align-top w-24">
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition">Edit</button>
+                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

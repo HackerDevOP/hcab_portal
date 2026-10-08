@@ -1,0 +1,45 @@
+<section id="reviews" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span
+          class="text-teal-600 font-semibold text-xs uppercase tracking-widest bg-teal-100/60 px-3 py-1 rounded-full"
+          >Patient Stories</span
+        >
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3">What Our Patients Say</h2>
+        <p class="text-slate-600 mt-2 text-sm">
+          Read authentic feedback from individuals who trusted us with their health.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Review 1 -->
+        @for (testimonial of testimonials; track $index) {
+          <div
+          class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-xs flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex text-amber-400 text-sm gap-1 mb-4">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-slate-600 text-sm italic leading-relaxed">
+              {{testimonial.details}}
+            </p>
+          </div>
+          <div class="mt-6 pt-6 border-t border-slate-100 flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 font-bold flex items-center justify-center text-sm"
+            >
+              {{testimonial.patient_name.charAt(0).toUpperCase()}}
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm">{{testimonial.patient_name.toUpperCase()}}</h4>
+              <p class="text-xs text-slate-400">{{testimonial.patient_type}}</p>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </section>

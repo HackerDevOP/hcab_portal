@@ -1,0 +1,35 @@
+<section id="faq" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span
+          class="text-teal-600 font-semibold text-xs uppercase tracking-widest bg-teal-100/60 px-3 py-1 rounded-full"
+          >Helpful Answers</span
+        >
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm">
+          Got questions about booking or hospital visits? We have answers.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ 1 -->
+        @for (faq of faqs; track $index) {
+          <details class="group bg-slate-50 border border-slate-200/80 rounded-2xl p-6 transition">
+          <summary
+            class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none text-base"
+          >
+            <span>{{faq.que}}</span>
+            <span class="transition group-open:rotate-180 text-teal-600"
+              ><i class="fa-solid fa-chevron-down"></i
+            ></span>
+          </summary>
+          <p class="text-slate-600 text-sm mt-4 leading-relaxed">
+            {{faq.ans}}
+          </p>
+        </details>
+        }
+      </div>
+    </div>
+  </section>

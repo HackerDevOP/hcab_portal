@@ -1,0 +1,174 @@
+<section id="booking" class="py-20 bg-teal-900 text-white relative overflow-hidden">
+  <div
+    class="absolute inset-0 opacity-10 bg-[radial-gradient(#2dd4bf_1px,transparent_1px)] bg-size-[16px_16px]"
+  ></div>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span
+        class="bg-teal-800 text-teal-200 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full"
+        >Online Scheduling</span
+      >
+      <h2 class="text-3xl sm:text-4xl font-bold mt-3">Book Your Appointment Online</h2>
+      <p class="text-teal-200 text-sm mt-2">
+        Fill out the quick appointment form and receive instant booking confirmation via SMS &
+        Email.
+      </p>
+    </div>
+
+    <div class="bg-white text-slate-800 rounded-3xl shadow-2xl p-6 sm:p-10">
+      <form class="space-y-6 capitalize">
+        <div class="grid grid-cols-1 sm:grid-cols-1 gap-6">
+          <!-- Full Name -->
+          <div>
+            <label for="Fullname" class="relative">
+              <input
+                type="text"
+                id="Fullname"
+                placeholder=""
+                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+              />
+
+              <span
+                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
+              >
+                full name
+              </span>
+            </label>
+          </div>
+
+          <!-- Email Address -->
+          <div>
+            <label for="Email" class="relative">
+              <input
+                type="email"
+                id="Email"
+                placeholder=""
+                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+              />
+
+              <span
+                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
+              >
+                Email
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Phone Number -->
+          <div>
+            <label for="Phone" class="relative">
+              <input
+                type="tel"
+                id="Phone"
+                placeholder=""
+                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+              />
+
+              <span
+                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
+              >
+                Phone
+              </span>
+            </label>
+          </div>
+
+          <!-- Department -->
+          <div>
+            <select
+              name="department"
+              class="mt-0.5 w-full rounded p-3 capitalize border-gray-300 shadow-sm sm:text-sm"
+            >
+              <option value="">---select department---</option>
+              <option value="JM">John Mayer</option>
+              <option value="SRV">Stevie Ray Vaughn</option>
+              <option value="JH">Jimi Hendrix</option>
+              <option value="BBK">B.B King</option>
+              <option value="AK">Albert King</option>
+              <option value="BG">Buddy Guy</option>
+              <option value="EC">Eric Clapton</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Doctor -->
+          <div>
+            <select
+              name="doctor"
+              class="mt-0.5 w-full rounded capitalize p-3 border-gray-300 shadow-sm sm:text-sm"
+            >
+              <option value="">---select doctor---</option>
+              <option value="JM">John Mayer</option>
+              <option value="SRV">Stevie Ray Vaughn</option>
+              <option value="JH">Jimi Hendrix</option>
+              <option value="BBK">B.B King</option>
+              <option value="AK">Albert King</option>
+              <option value="BG">Buddy Guy</option>
+              <option value="EC">Eric Clapton</option>
+            </select>
+          </div>
+
+          <!-- Date -->
+          <div>
+            <input
+              type="date"
+              placeholder=""
+              class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Time Slot -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <select class="mt-0.5 w-full rounded p-3 border-gray-300 shadow-sm sm:text-sm">
+            <option>09:00 AM - 10:00 AM</option>
+            <option>10:30 AM - 11:30 AM</option>
+            <option>02:00 PM - 03:00 PM</option>
+            <option>04:30 PM - 05:30 PM</option>
+          </select>
+        </div>
+
+        <!-- Message / Notes -->
+        <div>
+          <textarea
+            rows="3"
+            placeholder="Message / Notes"
+            class="mt-0.5 w-full rounded p-3 border-gray-300 shadow-sm sm:text-sm"
+          ></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-4 text-center flex justify-end">
+          <button
+            class="group inline-flex items-center gap-4 rounded-full border border-indigo-600 bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none"
+            type="submit"
+          >
+            <span>Confirm and book appointment</span>
+
+            <span
+              class="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 transition-transform group-hover:translate-x-0.5"
+            >
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-4 rtl:rotate-180"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
