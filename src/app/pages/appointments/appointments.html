@@ -1,216 +1,238 @@
 <div class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased p-4 sm:p-6 lg:p-8">
   <div class="max-w-7xl mx-auto space-y-6">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-xs gap-4">
-      <div>
-        <h1 class="text-xl font-bold text-slate-900">Appointment Management</h1>
-        <p class="text-xs text-slate-500">Schedule, assign, and manage clinical consultations (IAppointmentReq CRUD)</p>
+    @if (logged.role === 'Admin') {
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-xs gap-4"
+      >
+        <div>
+          <h1 class="text-xl font-bold text-slate-900">Appointment Management</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <span
+            class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-xl border border-emerald-100"
+          >
+            Total Appointments:
+            <strong>{{ appointmentService.loadAppointments.value()?.result?.length }}</strong>
+          </span>
+        </div>
       </div>
-      <div class="flex items-center gap-3">
-        <span class="text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1.5 rounded-xl border border-teal-100">
-          Total Appointments: <strong>4</strong>
-        </span>
-      </div>
-    </div>
-
+    }
     <!-- Side-by-Side Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
       <!-- LEFT: Form (Create / Edit Appointment) -->
       <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-6">
         <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-sm">
+            <div
+              class="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-sm"
+            >
               +
             </div>
-            <h2 class="font-bold text-slate-900 text-base">Book / Edit Appointment</h2>
+            <h2 class="font-bold text-slate-900 text-base">
+              {{
+                logged.role === 'Admin' || logged.role === 'Doctor'
+                  ? 'Book / Edit Appointment'
+                  : 'Book Appointment'
+              }}
+            </h2>
           </div>
-          <span class="text-xs text-slate-400 font-medium font-mono">IAppointmentReq</span>
         </div>
 
-        <form class="space-y-4">
+        <form (submit)="upsert($event)" novalidate class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="Patient" class="floating-field">
+                <input
+                  [formField]="appointmentForm.patientId"
+                  type="text"
+                  id="Patient"
+                  placeholder=""
+                  class="peer floating-input"
+                />
+                <span class="floating-label"> Patient ID </span>
+              </label>
+              <app-error-message [control]="appointmentForm.patientId()" />
+            </div>
+
+            <div>
+              <select
+                [formField]="appointmentForm.doctorId"
+                type="text"
+                id="Doctor"
+                placeholder=""
+                class="peer floating-input capitalize"
+              >
+                <option selected disabled value="">---select doctor---</option>
+                @for (doctor of doctorService.loadDoctors.value()?.result; track $index) {
+                  <option [value]="doctor.doctorId">{{ doctor.doctorNavigation.firstName }}</option>
+                }
+              </select>
+              <app-error-message [control]="appointmentForm.doctorId()" />
+            </div>
+          </div>
+
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Appointment ID <span class="text-red-500">*</span></label>
-            <input type="text" placeholder="APT-1049" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
+              >Appointment Date</label
+            >
+            <input
+              [formField]="appointmentForm.appointmentDate"
+              type="date"
+              class="floating-input"
+            />
+            <app-error-message [control]="appointmentForm.appointmentDate()" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Patient ID <span class="text-red-500">*</span></label>
-              <input type="text" placeholder="PAT-892" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <label for="StartTime" class="floating-field">
+                <input
+                  [formField]="appointmentForm.startTime"
+                  type="time"
+                  id="StartTime"
+                  placeholder=""
+                  class="peer floating-input"
+                />
+                <span class="floating-label"> Start Time </span>
+              </label>
+              <app-error-message [control]="appointmentForm.startTime()" />
             </div>
+
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Doctor ID <span class="text-red-500">*</span></label>
-              <input type="text" placeholder="DOC-012" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <label for="EndTime" class="floating-field">
+                <input
+                  [formField]="appointmentForm.endTime"
+                  type="time"
+                  id="EndTime"
+                  placeholder=""
+                  class="peer floating-input"
+                />
+                <span class="floating-label"> End Time </span>
+              </label>
+              <app-error-message [control]="appointmentForm.endTime()" />
             </div>
           </div>
 
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Appointment Date <span class="text-red-500">*</span></label>
-            <input type="date" value="2026-10-15" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Start Time <span class="text-red-500">*</span></label>
-              <input type="time" value="09:00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">End Time <span class="text-red-500">*</span></label>
-              <input type="time" value="09:30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
-            </div>
-          </div>
-
-          <div class="pt-2 flex gap-3">
-            <button type="button" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-medium py-3 rounded-xl shadow-sm transition text-sm">
-              Confirm Booking
-            </button>
-            <button type="reset" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium px-4 py-3 rounded-xl transition text-sm">
-              Cancel
-            </button>
+          <div class="pt-2 flex justify-end gap-3">
+            <button type="submit" class="btn-pill">Confirm Booking</button>
+            <button type="button" (click)="cancel()" class="btn-link">Cancel</button>
           </div>
         </form>
       </div>
 
       <!-- RIGHT: Static Table List -->
-      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+
+      <div
+        class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
+      >
+        <div
+          class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50"
+        >
           <h3 class="font-bold text-slate-900 text-sm">Appointments Schedule</h3>
-          <input type="text" placeholder="Filter by Appointment, Doctor, Patient..." class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500 w-48 sm:w-64">
+          <input
+            type="text"
+            placeholder="Filter by Appointment, Doctor, Patient..."
+            class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500 w-48 sm:w-64"
+          />
         </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                <th class="py-3 px-4">Appointment ID</th>
-                <th class="py-3 px-4">Patient & Doctor</th>
-                <th class="py-3 px-4">Date</th>
-                <th class="py-3 px-4">Time Window</th>
-                <th class="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-sm">
-              <!-- Appointment 1 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top">
-                  <span class="font-bold font-mono text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md inline-block">
-                    APT-1049
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-500">Patient: <span class="font-mono font-semibold text-slate-800">PAT-892</span></p>
-                  <p class="text-xs text-slate-500 mt-0.5">Doctor: <span class="font-mono font-semibold text-teal-700">DOC-012</span></p>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-semibold text-slate-900 text-xs">Oct 15, 2026</p>
-                  <span class="text-[10px] text-slate-400 font-mono">2026-10-15</span>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-semibold text-slate-900 text-xs">09:00 - 09:30</p>
-                  <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md inline-block mt-0.5">
-                    30 mins
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-24">
-                  <div class="flex items-center justify-end gap-2">
-                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition">Edit</button>
-                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition">Delete</button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Appointment 2 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top">
-                  <span class="font-bold font-mono text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md inline-block">
-                    APT-1082
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-500">Patient: <span class="font-mono font-semibold text-slate-800">PAT-341</span></p>
-                  <p class="text-xs text-slate-500 mt-0.5">Doctor: <span class="font-mono font-semibold text-teal-700">DOC-005</span></p>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-semibold text-slate-900 text-xs">Oct 16, 2026</p>
-                  <span class="text-[10px] text-slate-400 font-mono">2026-10-16</span>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-semibold text-slate-900 text-xs">10:15 - 11:00</p>
-                  <span class="text-xs font-medium text-blue-700 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-md inline-block mt-0.5">
-                    45 mins
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-24">
-                  <div class="flex items-center justify-end gap-2">
-                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition">Edit</button>
-                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition">Delete</button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Appointment 3 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top">
-                  <span class="font-bold font-mono text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md inline-block">
-                    APT-1120
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-500">Patient: <span class="font-mono font-semibold text-slate-800">PAT-619</span></p>
-                  <p class="text-xs text-slate-500 mt-0.5">Doctor: <span class="font-mono font-semibold text-teal-700">DOC-018</span></p>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-semibold text-slate-900 text-xs">Oct 17, 2026</p>
-                  <span class="text-[10px] text-slate-400 font-mono">2026-10-17</span>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-semibold text-slate-900 text-xs">14:00 - 14:30</p>
-                  <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md inline-block mt-0.5">
-                    30 mins
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-24">
-                  <div class="flex items-center justify-end gap-2">
-                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition">Edit</button>
-                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition">Delete</button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Appointment 4 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top">
-                  <span class="font-bold font-mono text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md inline-block">
-                    APT-1144
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-500">Patient: <span class="font-mono font-semibold text-slate-800">PAT-105</span></p>
-                  <p class="text-xs text-slate-500 mt-0.5">Doctor: <span class="font-mono font-semibold text-teal-700">DOC-023</span></p>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-semibold text-slate-900 text-xs">Oct 18, 2026</p>
-                  <span class="text-[10px] text-slate-400 font-mono">2026-10-18</span>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-semibold text-slate-900 text-xs">16:30 - 17:00</p>
-                  <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md inline-block mt-0.5">
-                    30 mins
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-24">
-                  <div class="flex items-center justify-end gap-2">
-                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition">Edit</button>
-                    <button type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition">Delete</button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        @if (appointmentService.loadAppointments.isLoading()) {
+          <app-loading [message]="message()" [fullScreen]="false" />
+        }
+        @if (appUser().length > 0) {
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr
+                  class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                >
+                  <th class="py-3 px-4">Appointment ID</th>
+                  <th class="py-3 px-4">Patient & Doctor</th>
+                  <th class="py-3 px-4">Date</th>
+                  <th class="py-3 px-4">Time Window</th>
+                  <!-- <th class="py-3 px-4 text-right">Actions</th> -->
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                <!-- Appointment 1 -->
+                @for (
+                  appointment of appUser();
+                  track $index
+                ) {
+                  <tr class="hover:bg-slate-50/60 transition">
+                    @if (logged.role === 'Admin') {
+                      <td class="py-3.5 px-4 align-top">
+                        <span
+                          (click)="edit(appointment)"
+                          class="font-bold font-mono text-xs hover:underline cursor-pointer text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md inline-block"
+                        >
+                          APT-{{ appointment.appointmentId }}
+                        </span>
+                      </td>
+                    } @else {
+                      <td class="py-3.5 px-4 align-top">
+                        <span
+                          class="font-bold font-mono text-xs text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md inline-block"
+                        >
+                          APT-{{ appointment.appointmentId }}
+                        </span>
+                      </td>
+                    }
+                    <td class="py-3.5 px-4 align-top">
+                      <p class="text-xs text-slate-500">
+                        Patient:
+                        <span class="font-mono font-semibold capitalize text-slate-800">{{
+                          appointment.patient.firstName
+                        }}</span>
+                      </p>
+                      <p class="text-xs text-slate-500 mt-0.5">
+                        Doctor:
+                        <span class="font-mono capitalize font-semibold text-teal-700">{{
+                          appointment.doctorId
+                        }}</span>
+                      </p>
+                    </td>
+                    <td class="py-3.5 space-y-2 px-4 align-top whitespace-nowrap">
+                      <p class="font-semibold text-slate-900 text-xs">
+                        {{ appointment.appointmentDate | date }}
+                      </p>
+                      <span
+                        class="text-xs font-medium text-slate-700 bg-slate-50 border border-slate-100 px-2 py-0.5 rounded-md inline-block mt-0.5"
+                        >{{ appointment.status }}
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 uppercase align-top space-y-2 whitespace-nowrap">
+                      <span
+                        class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md block mt-0.5"
+                        >In: {{ appointment.startTime }}
+                      </span>
+                      <span
+                        class="text-xs font-medium text-rose-700 bg-rose-50 border border-rose-100 px-2 py-0.5 rounded-md block mt-0.5"
+                        >Out: {{ appointment.endTime }}
+                      </span>
+                    </td>
+                    @if (logged.role === 'Admin') {
+                      <td class="py-3.5 px-4 text-right align-top w-24">
+                        <div class="flex items-center justify-end gap-2">
+                          <button
+                            type="button"
+                            (click)="delete(appointment.appointmentId)"
+                            class="btn-remove"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <app-empty-state />
+        }
       </div>
-
     </div>
   </div>
 </div>

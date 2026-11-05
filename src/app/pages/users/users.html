@@ -11,7 +11,7 @@
         <span
           class="text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1.5 rounded-xl border border-teal-100"
         >
-          Total Users: <strong>{{userService.loadUsers().length}}</strong>
+          Total Users: <strong>{{ userService.loadUsers().length }}</strong>
         </span>
       </div>
     </div>
@@ -31,122 +31,88 @@
           </div>
         </div>
 
-        <form (click)="onSubmit($event)" class="space-y-4" novalidate>
+        <form (submit)="create($event)" class="space-y-4" novalidate>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="firstName" class="relative">
+              <label for="firstName" class="floating-field">
                 <input
                   [formField]="userForm.firstName"
                   type="text"
                   id="firstName"
                   placeholder=""
-                  class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+                  class="peer floating-input"
                 />
-                <span
-                  class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-                >
-                  First Name
-                </span>
+                <span class="floating-label"> First Name </span>
               </label>
             </div>
             <div>
-              <label for="lastName" class="relative">
+              <label for="lastName" class="floating-field">
                 <input
                   [formField]="userForm.lastName"
                   type="text"
                   id="lastName"
                   placeholder=""
-                  class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+                  class="peer floating-input"
                 />
-                <span
-                  class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-                >
-                  Last Name
-                </span>
+                <span class="floating-label"> Last Name </span>
               </label>
             </div>
           </div>
 
           <div>
-            <label for="email" class="relative">
+            <label for="email" class="floating-field">
               <input
                 [formField]="userForm.email"
                 type="email"
                 id="email"
                 placeholder=""
-                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+                class="peer floating-input"
               />
-              <span
-                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-              >
-                Email
-              </span>
+              <span class="floating-label"> Email </span>
             </label>
           </div>
 
           <div>
-            <label for="password" class="relative">
+            <label for="password" class="floating-field">
               <input
                 [formField]="userForm.password"
                 type="password"
                 id="password"
                 placeholder=""
-                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+                class="peer floating-input"
               />
-              <span
-                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-              >
-                Password
-              </span>
+              <span class="floating-label"> Password </span>
             </label>
           </div>
 
           <div>
-            <label for="PhoneNumber" class="relative">
+            <label for="PhoneNumber" class="floating-field">
               <input
                 [formField]="userForm.phoneNumber"
                 type="tel"
                 id="PhoneNumber"
                 placeholder=""
-                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+                class="peer floating-input"
               />
-              <span
-                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-              >
-                Phone Number
-              </span>
+              <span class="floating-label"> Phone Number </span>
             </label>
           </div>
-          <div class="pt-2 flex gap-3">
-            <button
-              class="group cursor-pointer inline-flex items-center gap-4 rounded-full border border-indigo-600 bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none"
-              type="submit"
-            >
+          <div class="pt-2 flex justify-end gap-3">
+            <button class="btn-pill" type="submit">
               Register
-              <span
-                class="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 transition-transform group-hover:rotate-180"
-              >
+              <span class="btn-pill-icon">
                 <i class="fa-solid fa-plus"></i>
               </span>
             </button>
-            <button
-              (click)="onClear()"
-              class="group cursor-pointer inline-flex items-center gap-4 rounded-full border border-rose-600 bg-rose-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-700 focus-visible:ring-4 focus-visible:ring-rose-200 focus-visible:outline-none"
-              type="submit"
-            >
+            <button (click)="onClear()" class="btn-link" type="button">
               <span>Clear</span>
-
-              <span
-                class="grid size-8 shrink-0 place-items-center rounded-full bg-white/50 transition-transform group-hover:translate-x-2"
-              >
-                <i class="fa-solid fa-trash"></i>
-              </span>
             </button>
           </div>
         </form>
       </div>
 
       <!-- RIGHT: Static Table List -->
+
       <div
         class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
       >
@@ -160,92 +126,177 @@
             class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500 w-48 sm:w-64"
           />
         </div>
-
-        <div class="max-h-1vh overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr
-                class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500"
-              >
-                <th class="py-3 px-4">User</th>
-                <th class="py-3 px-4">Contact</th>
-                <th class="py-3 px-4 text-center">Role</th>
-                <th class="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-sm">
-              @for (user of userService.loadUsers(); track user.userId) {
-                <!-- Row 1 -->
-                <tr class="hover:bg-slate-50/60 transition">
-                  <td class="py-3.5 px-4">
-                    <div class="flex items-center gap-3">
-                      <div
-                        class="w-9 h-9 rounded-xl uppercase bg-teal-100 text-teal-700 font-bold flex items-center justify-center text-xs shrink-0"
-                      >
-                        {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
-                      </div>
-                      <div>
-                        <p
-                          class="font-bold hover:underline cursor-pointer text-slate-900 capitalize"
-                        >
-                          {{ user.firstName }} {{ user.lastName }}
-                        </p>
-                        <p
-                          [class]="
-                            user.isActive
-                              ? 'text-xs text-emerald-400 font-mono'
-                              : 'text-xs text-rose-400 font-mono'
-                          "
-                        >
-                          {{ user.isActive ? 'Active' : 'InActive' }}
-                        </p>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <p class="text-slate-700">{{ user.email }}</p>
-                    <p class="text-xs text-slate-400">{{ user.createdAt | date: 'short' }}</p>
-                  </td>
-                  <td class="py-3.5 px-4 text-center">
-                    @if (user.role.toLocaleLowerCase().includes('patient')) {
-                      <span
-                        class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-teal-50 text-teal-700 capitalize border-teal-100"
-                      >
-                        {{ user.role }}
-                      </span>
-                    }
-                    @if (user.role.toLocaleLowerCase().includes('doctor')) {
-                      <span
-                        class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-blue-50 text-blue-700 capitalize border-blue-100"
-                      >
-                        {{ user.role }}
-                      </span>
-                    }
-                    @if (user.role.toLocaleLowerCase().includes('admin')) {
-                      <span
-                        class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-rose-50 text-rose-700 capitalize border-rose-100"
-                      >
-                        {{ user.role }}
-                      </span>
-                    }
-                  </td>
-                  <td class="py-3.5 px-4 text-right">
-                    <div class="flex items-center justify-end gap-2">
-                      <button
-                        (click)="delete(user.userId)"
-                        type="button"
-                        class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </td>
+        @if (userService.userResource.isLoading()) {
+          <app-loading [message]="message()" [fullScreen]="false" />
+        }
+        @if (user()) {
+          <div class="max-h-1vh overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr
+                  class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                >
+                  <th class="py-3 px-4">User</th>
+                  <th class="py-3 px-4">Contact</th>
+                  <th class="py-3 px-4 text-center">Role</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
                 </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                @for (user of userService.loadUsers(); track user.userId) {
+                  <!-- Row 1 -->
+                  <tr class="hover:bg-slate-50/60 transition">
+                    <td class="py-3.5 px-4">
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-9 h-9 rounded-xl uppercase bg-teal-100 text-teal-700 font-bold flex items-center justify-center text-xs shrink-0"
+                        >
+                          {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+                        </div>
+                        <div>
+                          <p
+                            (click)="edit(user)"
+                            class="font-bold hover:underline cursor-pointer text-slate-900 capitalize"
+                          >
+                            {{ user.firstName }} {{ user.lastName }}
+                          </p>
+                          <p
+                            [class]="
+                              user.isActive
+                                ? 'text-xs text-emerald-400 font-mono'
+                                : 'text-xs text-rose-400 font-mono'
+                            "
+                          >
+                            {{ user.isActive ? 'Active' : 'InActive' }}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <p class="text-slate-700">{{ user.email }}</p>
+                      <p class="text-xs text-slate-400">{{ user.createdAt | date: 'short' }}</p>
+                    </td>
+                    <td class="py-3.5 px-4 text-center">
+                      @if (user.role.toLocaleLowerCase().includes('patient')) {
+                        <span
+                          class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-teal-50 text-teal-700 capitalize border-teal-100"
+                        >
+                          {{ user.role }}
+                        </span>
+                      }
+                      @if (user.role.toLocaleLowerCase().includes('doctor')) {
+                        <span
+                          class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-blue-50 text-blue-700 capitalize border-blue-100"
+                        >
+                          {{ user.role }}
+                        </span>
+                      }
+                      @if (user.role.toLocaleLowerCase().includes('admin')) {
+                        <span
+                          class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-rose-50 text-rose-700 capitalize border-rose-100"
+                        >
+                          {{ user.role }}
+                        </span>
+                      }
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <div class="flex items-center justify-end gap-2">
+                        <button
+                          (click)="delete(user.userId)"
+                          type="button"
+                          class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <app-empty-state />
+        }
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Backdrop Overlay -->
+  <div
+    [style.display]="isEdit() ? 'flex' : 'none'"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-xs"
+  >
+    <!-- Modal Dialog Box -->
+    <div
+      class="relative w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden flex flex-col max-h-[90vh]"
+    >
+      <!-- Modal Header -->
+      <div
+        class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50"
+      >
+        <div>
+          <h2 class="text-lg font-bold text-gray-900">Edit User Profile</h2>
+          <p class="text-xs text-gray-500">Update account details, roles, and status</p>
+        </div>
+        <!-- Close Button -->
+        <button
+          (click)="toggleEditMode()"
+          type="button"
+          class="btn-remove bg-slate-600 hover:bg-rose-600 transition-all"
+        >
+          <span class="btn-label">
+            <i class="fa-solid fa-remove text-white"></i>
+          </span>
+        </button>
+      </div>
+
+      <!-- Modal Form Body (Scrollable) -->
+      <form (submit)="update($event)" class="p-6 space-y-6 overflow-y-auto">
+        <div class="grid grid-cols-1 gap-6">
+          <!-- Role Selection -->
+          <div>
+            <!-- <select [formField]="userUpdateForm.email" class="floating-input">
+              <option selected disabled value="">---Select Role---</option>
+              <option value="Patient">Patient</option>
+              <option value="Doctor">Doctor</option>
+              <option value="Admin">Admin</option>
+            </select> -->
+          </div>
+
+          <!-- Is Active Toggle Status -->
+          <div
+            class="flex items-center justify-between p-4 rounded-xl border border-gray-100 bg-gray-50/50"
+          >
+            <div>
+              <span class="block text-sm font-medium text-gray-800">Account Status</span>
+              <span class="text-xs text-gray-500">Enable or disable access</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input [formField]="userForm.isActive" type="checkbox" class="sr-only peer" />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              ></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Read-Only Metadata -->
+        <div
+          class="flex items-center justify-between pt-4 text-xs text-gray-400 border-t border-gray-100"
+        >
+          <!-- <span>Created: {{ userForm.createdAt().value() | date }}</span>
+          <span>Last Updated: {{ userForm.updatedAt().value() | date }}</span> -->
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center justify-end space-x-3 pt-2">
+          <button (click)="cancel()" type="button" class="btn-link">Cancel</button>
+          <button type="submit" class="btn-pill">
+            {{ isEdit() ? 'Update Changes' : 'Save Changes' }}
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 </div>

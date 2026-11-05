@@ -1,4 +1,4 @@
-import { minLength, required, schema } from '@angular/forms/signals';
+import { required, schema } from '@angular/forms/signals';
 
 export interface IAuth {
   status: boolean;
@@ -17,12 +17,11 @@ export interface IAuthRequest {
 }
 
 export const initAuth: IAuthRequest = {
-  email: 'juniper@ren.com',
-  password: 'qwerty',
+  email: '',
+  password: '',
 };
 
 export const authSchema = schema<IAuthRequest>((root) => {
   (required(root.email, { message: 'E-mail is required' }),
-    required(root.password, { message: 'Password is required' }),
-    minLength(root.password, 6, { message: 'Minimum 6 character required' }));
+    required(root.password, { message: 'Password is required' }));
 });

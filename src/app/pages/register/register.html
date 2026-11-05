@@ -11,121 +11,89 @@
     </div>
 
     <!-- Register Form matching IRequestUser -->
-    <form action="#" method="POST" class="mt-8 space-y-6">
+    <form (submit)="register($event)" novalidate class="mt-8 space-y-6">
       <div class="space-y-4">
         <!-- First Name & Last Name (Grid) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="First Name" class="relative">
+            <label for="First Name" class="floating-field">
               <input
+                [formField]="registerForm.firstName"
                 type="text"
                 id="First Name"
                 placeholder=""
-                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+                class="peer floating-input"
               />
-
-              <span
-                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-              >
-                First Name
-              </span>
+              <span class="floating-label"> First Name </span>
             </label>
+            <app-error-message [control]="registerForm.firstName()" />
           </div>
           <div>
-            <label for="Last Name" class="relative">
+            <label for="Last Name" class="floating-field">
               <input
+                [formField]="registerForm.lastName"
                 type="text"
                 id="Last Name"
                 placeholder=""
-                class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+                class="peer floating-input"
               />
-
-              <span
-                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-              >
-                Last Name
-              </span>
+              <span class="floating-label"> Last Name </span>
             </label>
+            <app-error-message [control]="registerForm.lastName()" />
           </div>
         </div>
 
         <!-- Email Field -->
         <div>
-          <label for="Email" class="relative">
+          <label for="Email" class="floating-field">
             <input
+              [formField]="registerForm.email"
               type="email"
               id="Email"
               placeholder=""
-              class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+              class="peer floating-input"
             />
-
-            <span
-              class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-            >
-              Email
-            </span>
+            <span class="floating-label"> Email </span>
           </label>
+          <app-error-message [control]="registerForm.email()" />
         </div>
 
         <!-- Phone Number Field -->
         <div>
-          <label for="Phone Number" class="relative">
+          <label for="Phone Number" class="floating-field">
             <input
+              [formField]="registerForm.phoneNumber"
               type="tel"
               id="Phone Number"
               placeholder=""
-              class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+              class="peer floating-input"
             />
-
-            <span
-              class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-            >
-              Phone Number
-            </span>
+            <span class="floating-label"> Phone Number </span>
           </label>
-        </div>
-
-        <!-- Role Select Field -->
-        <div>
-          <label for="Role">
-            <span class="text-sm font-medium text-gray-700"> Role </span>
-
-            <select
-              name="role"
-              id="Role"
-              class="mt-0.5 w-full rounded p-3 border-gray-300 shadow-sm sm:text-sm"
-            >
-              <option selected disabled value="">---Please select---</option>
-              <option value="Patient">Patient</option>
-              <option value="Doctor">Doctor</option>
-              <option value="Admin">Admin</option>
-            </select>
-          </label>
+          <app-error-message [control]="registerForm.phoneNumber()" />
         </div>
 
         <!-- Password Field -->
         <div>
-          <label for="Password" class="relative">
+          <label for="Password" class="floating-field">
             <input
+              [formField]="registerForm.password"
               type="password"
               id="Password"
               placeholder=""
-              class="peer mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm"
+              class="peer floating-input"
             />
 
-            <span
-              class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-            >
-              Password
-            </span>
+            <span class="floating-label"> Password </span>
           </label>
+          <app-error-message [control]="registerForm.password()" />
         </div>
       </div>
 
       <!-- Terms Checkbox -->
-      <div class="flex items-center justify-between text-sm">
+      <!-- <div class="flex items-center justify-between text-sm">
         <div class="flex items-center">
-          <label for="RememberMe" class="inline-flex gap-3">
+          <label for="RememberMe" class="inline-flex items-center gap-3">
             <input
               type="checkbox"
               class="size-5 rounded border-gray-300 shadow-sm"
@@ -138,21 +106,14 @@
             </span>
           </label>
         </div>
-      </div>
+      </div> -->
 
       <!-- Submit Button -->
       <div class="justify-end flex">
-        <button
-          class="group cursor-pointer inline-flex items-center gap-4 rounded-full border border-indigo-600 bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none"
-          href="#"
-          type="submit"
-        >
+        <button class="btn-pill" href="#" type="submit">
           <span>Register</span>
-
-          <span
-            class="grid size-8 shrink-0 place-items-center rounded-full bg-white/50 transition-transform group-hover:translate-x-0.5"
-          >
-          <img src="/svg-icons/register-outline.svg" alt="register-outline">
+          <span class="btn-pill-icon">
+            <img src="/svg-icons/register-outline.svg" alt="register-outline" />
           </span>
         </button>
       </div>
@@ -161,12 +122,7 @@
     <!-- Footer Callout Inside Form -->
     <p class="text-center text-sm text-gray-600">
       Already have an account?
-      <a
-        class="inline-flex rounded-full py-2 text-sm font-semibold text-indigo-600 underline decoration-slate-300 decoration-2 underline-offset-4 transition-colors hover:text-indigo-700 hover:decoration-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none"
-        routerLink="/login"
-      >
-        Login
-      </a>
+      <a class="btn-link" routerLink="/login"> Login </a>
     </p>
   </div>
 </div>

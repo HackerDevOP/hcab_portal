@@ -36,20 +36,16 @@
 
         <form (submit)="upsert($event)" class="space-y-4">
           <div>
-            <label for="name" class="relative">
+            <label for="name" class="floating-field">
               <input
                 [formField]="specializationForm.name"
                 type="text"
                 id="name"
                 placeholder=""
-                class="peer mt-0.5 w-full py-3 rounded border-gray-300 shadow-sm sm:text-sm"
+                class="peer floating-input"
               />
 
-              <span
-                class="absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5"
-              >
-                Specialization Name
-              </span>
+              <span class="floating-label"> Specialization Name </span>
             </label>
           </div>
 
@@ -59,36 +55,27 @@
               <textarea
                 [formField]="specializationForm.description"
                 id="Desctiption"
-                class="mt-0.5 w-full p-2 text-slate-700 resize-none rounded border-gray-300 shadow-sm sm:text-sm"
+                class="floating-input"
                 rows="4"
               ></textarea>
             </label>
           </div>
 
           <div class="pt-2 flex justify-end gap-3">
-            <button
-              class="group inline-flex cursor-pointer items-center gap-4 rounded-full border border-emerald-600 px-5 text-sm font-semibold text-black shadow-sm transition-colors hover:bg-emerald-600 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none"
-              type="submit"
-            >
+            <button class="btn-pill" type="submit">
               <span>Create</span>
 
-              <span
-                class="grid size-8 shrink-0 place-items-center rounded-full bg-white/50 transition-transform group-hover:rotate-180"
-              >
+              <span class="btn-pill-icon">
                 <i class="fa-regular fa-square-plus"></i>
               </span>
             </button>
-            <button
-              class="inline-flex items-center cursor-pointer justify-center rounded-full px-4 py-2 text-sm font-semibold text-indigo-600 underline decoration-slate-300 decoration-2 underline-offset-4 transition-colors hover:text-indigo-700 hover:decoration-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none"
-              type="reset"
-            >
-              Clear
-            </button>
+            <button (click)="clear()" class="btn-link" type="reset">Clear</button>
           </div>
         </form>
       </div>
 
       <!-- RIGHT: Static Table List -->
+
       <div
         class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
       >
@@ -102,177 +89,62 @@
             class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500 w-48 sm:w-64"
           />
         </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr
-                class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500"
-              >
-                <th class="py-3 px-4">Specialization</th>
-                <th class="py-3 px-4">Description</th>
-                <th class="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-sm">
-              <!-- Row 1 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-52">
-                  <div class="flex items-center gap-3">
-                    <div
-                      class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 font-bold flex items-center justify-center text-xs shrink-0"
-                    >
-                      CA
-                    </div>
-                    <div>
-                      <p class="font-bold text-slate-900">Cardiology</p>
-                      <p class="text-xs text-slate-400 font-mono">SPEC-001</p>
-                    </div>
-                  </div>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                    Diagnostic and therapeutic procedures for heart conditions, including bypass
-                    surgery, stent placement, and arrhythmia management.
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-28">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 2 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-52">
-                  <div class="flex items-center gap-3">
-                    <div
-                      class="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs shrink-0"
-                    >
-                      NE
-                    </div>
-                    <div>
-                      <p class="font-bold text-slate-900">Neurology</p>
-                      <p class="text-xs text-slate-400 font-mono">SPEC-002</p>
-                    </div>
-                  </div>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                    Specialized care for disorders of the brain, spinal cord, nerves, and muscles,
-                    including stroke care and epilepsy treatment.
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-28">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 3 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-52">
-                  <div class="flex items-center gap-3">
-                    <div
-                      class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-xs shrink-0"
-                    >
-                      OR
-                    </div>
-                    <div>
-                      <p class="font-bold text-slate-900">Orthopedics</p>
-                      <p class="text-xs text-slate-400 font-mono">SPEC-003</p>
-                    </div>
-                  </div>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                    Prevention, diagnosis, and treatment of disorders in the bones, joints,
-                    ligaments, tendons, and muscles.
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-28">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 4 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-52">
-                  <div class="flex items-center gap-3">
-                    <div
-                      class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 font-bold flex items-center justify-center text-xs shrink-0"
-                    >
-                      PE
-                    </div>
-                    <div>
-                      <p class="font-bold text-slate-900">Pediatrics</p>
-                      <p class="text-xs text-slate-400 font-mono">SPEC-004</p>
-                    </div>
-                  </div>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                    Medical care and developmental wellness for infants, children, and adolescents
-                    from birth up to age 18.
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-28">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        @if (specializationService.loadSpecialization.isLoading()) {
+          <app-loading [message]="message()" [fullScreen]="false" />
+        }
+        @if (speciatization()) {
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr
+                  class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                >
+                  <th class="py-3 px-4">Specialization</th>
+                  <th class="py-3 px-4">Description</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                <!-- Row 1 -->
+                @for (
+                  specialization of specializationService.loadSpecialization.value()?.result;
+                  track specialization.specializationId
+                ) {
+                  <tr class="hover:bg-slate-50/60 transition">
+                    <td class="py-3.5 px-4 align-top w-52">
+                      <div class="flex items-center gap-3">
+                        <div>
+                          <p
+                            (click)="edit(specialization)"
+                            class="font-bold hover:underline cursor-pointer text-slate-900 capitalize"
+                          >
+                            {{ specialization.name }}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        {{ specialization.description }}
+                      </p>
+                    </td>
+                    <td class="py-3.5 px-4 text-right align-top w-28">
+                      <button
+                        (click)="delete(specialization.specializationId)"
+                        type="button"
+                        class="btn-remove"
+                      >
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <app-empty-state />
+        }
       </div>
     </div>
   </div>

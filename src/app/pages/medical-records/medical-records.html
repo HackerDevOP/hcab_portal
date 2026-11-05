@@ -35,119 +35,120 @@
           <span class="text-xs text-slate-400 font-medium font-mono">IMedicalRecordsReq</span>
         </div>
 
-        <form class="space-y-4">
+        <form (submit)="upsert($event)" class="space-y-4">
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label
-                class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-                >Record ID <span class="text-red-500">*</span></label
-              >
-              <input
-                type="text"
-                placeholder="REC-001"
-                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
+              <label for="Record ID" class="floating-field">
+                <input
+                  [formField]="medicalRecordForm.recordId"
+                  type="text"
+                  id="Record ID"
+                  placeholder=""
+                  class="peer floating-input"
+                />
+                <span class="floating-label"> Record ID </span>
+              </label>
             </div>
             <div>
-              <label
-                class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-                >Appointment ID <span class="text-red-500">*</span></label
-              >
-              <input
-                type="text"
-                placeholder="APT-1049"
-                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
+              <label for="Appointment ID " class="floating-field">
+                <input
+                  [formField]="medicalRecordForm.appointmentId"
+                  type="text"
+                  id="Appointment ID "
+                  placeholder=""
+                  class="peer floating-input"
+                />
+                <span class="floating-label"> Appointment ID </span>
+              </label>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label
-                class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-                >Patient ID <span class="text-red-500">*</span></label
-              >
-              <input
-                type="text"
-                placeholder="PAT-892"
-                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
+              <label for="Patient ID " class="floating-field">
+                <input
+                  [formField]="medicalRecordForm.patientId"
+                  type="text"
+                  id="Patient ID "
+                  placeholder=""
+                  class="peer floating-input"
+                />
+                <span class="floating-label"> Patient ID </span>
+              </label>
             </div>
             <div>
-              <label
-                class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-                >Doctor ID <span class="text-red-500">*</span></label
-              >
-              <input
-                type="text"
-                placeholder="DOC-012"
-                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
+              <label for="Doctor ID " class="floating-field">
+                <input
+                  [formField]="medicalRecordForm.doctorId"
+                  type="text"
+                  id="Doctor ID "
+                  placeholder=""
+                  class="peer floating-input"
+                />
+                <span class="floating-label"> Doctor ID </span>
+              </label>
             </div>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-              >Diagnosis <span class="text-red-500">*</span></label
-            >
-            <input
-              type="text"
-              placeholder="Hypertension & Chronic Migraine"
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-            />
+            <label for="Diagnosis " class="floating-field">
+              <input
+                [formField]="medicalRecordForm.diagnosis"
+                type="text"
+                id="Doctor ID "
+                placeholder=""
+                class="peer floating-input"
+              />
+              <span class="floating-label"> Diagnosis </span>
+            </label>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-              >Prescription <span class="text-red-500">*</span></label
-            >
-            <textarea
-              rows="2"
-              placeholder="Amlodipine 5mg (1-0-0), Paracetamol 500mg SOS"
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-            ></textarea>
+            <label for="Priscription">
+              <span class="text-sm font-medium text-gray-700"> Prescription </span>
+              <textarea
+                [formField]="medicalRecordForm.prescription"
+                id="Priscription"
+                class="floating-input"
+                rows="4"
+              ></textarea>
+            </label>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-              >Clinical Notes <span class="text-red-500">*</span></label
-            >
-            <textarea
-              rows="3"
-              placeholder="Blood pressure 145/95 mmHg. Advised low sodium diet and repeat profile in 14 days."
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-            ></textarea>
+            <label for="Clinical Notes">
+              <span class="text-sm font-medium text-gray-700"> Clinical Notes </span>
+              <textarea
+                [formField]="medicalRecordForm.clinicalNotes"
+                id="Clinical Notes"
+                class="floating-input"
+                rows="4"
+              ></textarea>
+            </label>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-              >Attachment URL</label
-            >
-            <input
-              type="url"
-              placeholder="https://cloud.medcore.com/reports/rec-001.pdf"
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-            />
+            <label for="Attachment URL " class="floating-field">
+              <input
+                [formField]="medicalRecordForm.attachmentUrl"
+                type="url"
+                id="Attachment URL "
+                placeholder=""
+                class="peer floating-input"
+              />
+              <span class="floating-label"> Attachment URL </span>
+            </label>
           </div>
 
-          <div class="pt-2 flex gap-3">
-            <button
-              type="button"
-              class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-medium py-3 rounded-xl shadow-sm transition text-sm"
-            >
-              Save Medical Record
-            </button>
-            <button
-              type="reset"
-              class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium px-4 py-3 rounded-xl transition text-sm"
-            >
-              Cancel
-            </button>
+          <div class="pt-2 flex justify-end gap-3">
+            <button type="submit" class="btn-pill">Save Medical Record</button>
+            <button (click)="clear()" type="reset" class="btn-link">Cancel</button>
           </div>
         </form>
       </div>
 
       <!-- RIGHT: Static Table List -->
+
       <div
         class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
       >
@@ -161,187 +162,95 @@
             class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500 w-48 sm:w-64"
           />
         </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr
-                class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500"
-              >
-                <th class="py-3 px-4">Identifiers</th>
-                <th class="py-3 px-4">Diagnosis & Prescription</th>
-                <th class="py-3 px-4">Notes & File</th>
-                <th class="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-sm">
-              <!-- Record 1 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-40">
-                  <div class="space-y-1">
-                    <p
-                      class="font-bold text-slate-900 font-mono text-xs bg-teal-50 px-2 py-0.5 rounded-md inline-block"
-                    >
-                      REC-001
-                    </p>
-                    <p class="text-[11px] text-slate-500">
-                      Apt: <span class="font-mono text-slate-700">APT-1049</span>
-                    </p>
-                    <p class="text-[11px] text-slate-500">
-                      Pat: <span class="font-mono text-slate-700">PAT-892</span>
-                    </p>
-                    <p class="text-[11px] text-slate-500">
-                      Doc: <span class="font-mono text-slate-700">DOC-012</span>
-                    </p>
-                  </div>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="font-semibold text-slate-900 text-xs">
-                    Hypertension & Chronic Migraine
-                  </p>
-                  <p class="text-xs text-slate-500 mt-1">
-                    <strong class="text-slate-600">Rx:</strong> Amlodipine 5mg (1-0-0), Paracetamol
-                    500mg SOS
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-600 leading-relaxed">
-                    BP 145/95 mmHg. Low sodium regimen advised.
-                  </p>
-                  <a
-                    href="#"
-                    class="inline-block mt-1 text-[11px] text-teal-600 hover:underline font-medium"
-                    >View Attachment &rarr;</a
-                  >
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-28">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Record 2 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-40">
-                  <div class="space-y-1">
-                    <p
-                      class="font-bold text-slate-900 font-mono text-xs bg-teal-50 px-2 py-0.5 rounded-md inline-block"
-                    >
-                      REC-002
-                    </p>
-                    <p class="text-[11px] text-slate-500">
-                      Apt: <span class="font-mono text-slate-700">APT-1082</span>
-                    </p>
-                    <p class="text-[11px] text-slate-500">
-                      Pat: <span class="font-mono text-slate-700">PAT-341</span>
-                    </p>
-                    <p class="text-[11px] text-slate-500">
-                      Doc: <span class="font-mono text-slate-700">DOC-005</span>
-                    </p>
-                  </div>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="font-semibold text-slate-900 text-xs">Acute Bronchitis</p>
-                  <p class="text-xs text-slate-500 mt-1">
-                    <strong class="text-slate-600">Rx:</strong> Azithromycin 500mg, Cough
-                    Expectorant 10ml TDS
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-600 leading-relaxed">
-                    Chest wheezing clear post-nebulization. 5 days rest.
-                  </p>
-                  <a
-                    href="#"
-                    class="inline-block mt-1 text-[11px] text-teal-600 hover:underline font-medium"
-                    >View Attachment &rarr;</a
-                  >
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-28">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Record 3 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-40">
-                  <div class="space-y-1">
-                    <p
-                      class="font-bold text-slate-900 font-mono text-xs bg-teal-50 px-2 py-0.5 rounded-md inline-block"
-                    >
-                      REC-003
-                    </p>
-                    <p class="text-[11px] text-slate-500">
-                      Apt: <span class="font-mono text-slate-700">APT-1120</span>
-                    </p>
-                    <p class="text-[11px] text-slate-500">
-                      Pat: <span class="font-mono text-slate-700">PAT-619</span>
-                    </p>
-                    <p class="text-[11px] text-slate-500">
-                      Doc: <span class="font-mono text-slate-700">DOC-018</span>
-                    </p>
-                  </div>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="font-semibold text-slate-900 text-xs">Patellar Tendinitis</p>
-                  <p class="text-xs text-slate-500 mt-1">
-                    <strong class="text-slate-600">Rx:</strong> Ibuprofen 400mg BD, Muscle Relaxant
-                    Gel
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-600 leading-relaxed">
-                    Right knee tenderness. Knee brace recommended.
-                  </p>
-                  <span class="inline-block mt-1 text-[11px] text-slate-400 italic"
-                    >No file attached</span
-                  >
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-28">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        @if (medicalRecordService.loadMedicalRecords.isLoading()) {
+          <app-loading [message]="message()" [fullScreen]="false" />
+        }
+        @if (record()) {
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr
+                  class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                >
+                  <th class="py-3 px-4">Identifiers</th>
+                  <th class="py-3 px-4">Diagnosis & Prescription</th>
+                  <th class="py-3 px-4">Notes & File</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                <!-- Record 1 -->
+                @for (
+                  medicalRecord of medicalRecordService.loadMedicalRecords.value()?.result;
+                  track medicalRecord.recordId
+                ) {
+                  <tr class="hover:bg-slate-50/60 transition">
+                    <td class="py-3.5 px-4 align-top w-40">
+                      <div class="space-y-1">
+                        <p
+                          (click)="edit(medicalRecord)"
+                          class="font-bold cursor-pointer text-slate-900 hover:underline font-mono text-xs bg-teal-50 px-2 py-0.5 rounded-md inline-block"
+                        >
+                          REC-{{ medicalRecord.recordId }}
+                        </p>
+                        <!-- <p class="text-[11px] text-slate-500">
+                        Apt:
+                        <span class="font-mono text-slate-700"
+                          >APT-{{ medicalRecord.appointmentId }}</span
+                        >
+                      </p>
+                      <p class="text-[11px] text-slate-500">
+                        Pat:
+                        <span class="font-mono text-slate-700"
+                          >PAT-{{ medicalRecord.patientId }}</span
+                        >
+                      </p>
+                      <p class="text-[11px] text-slate-500">
+                        Doc:
+                        <span class="font-mono text-slate-700"
+                          >DOC-{{ medicalRecord.doctorId }}</span
+                        >
+                      </p> -->
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <p class="font-semibold text-slate-900 text-xs">
+                        {{ medicalRecord.diagnosis }}
+                      </p>
+                      <p class="text-xs text-slate-500 mt-1">
+                        <strong class="text-slate-600">Rx:</strong>
+                        {{ medicalRecord.prescription }}
+                      </p>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <p class="text-xs text-slate-600 leading-relaxed">
+                        {{ medicalRecord.clinicalNotes }}
+                      </p>
+                      <a
+                        href="#"
+                        class="inline-block mt-1 text-[11px] text-teal-600 hover:underline font-medium"
+                        >{{ medicalRecord.attachmentUrl }} &rarr;</a
+                      >
+                    </td>
+                    <td class="py-3.5 px-4 text-right align-top w-28">
+                      <div class="flex items-center justify-end gap-2">
+                        <button
+                          (click)="delete(medicalRecord.recordId)"
+                          type="button"
+                          class="btn-remove"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <app-empty-state />
+        }
       </div>
     </div>
   </div>

@@ -1,3 +1,47 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@tailwind utilities;
+
+@layer components {
+  @layer components {
+    /* Main pill button container */
+    .btn-pill {
+      @apply inline-flex items-center gap-4 rounded-full border cursor-pointer border-emerald-600 bg-emerald-600 px-5 py-1 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200;
+    }
+
+    /* Right-hand circular icon wrapper */
+    .btn-pill-icon {
+      @apply grid size-8 shrink-0 place-items-center cursor-pointer rounded-full bg-white/25 transition-transform group-hover:translate-x-0.5;
+    }
+    .btn-link {
+      @apply inline-flex items-center justify-center cursor-pointer rounded-full px-4 py-2 text-sm font-semibold text-indigo-600 underline decoration-slate-300 decoration-2 underline-offset-4 transition-colors hover:text-indigo-700 hover:decoration-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none;
+    }
+
+    .btn-remove {
+      @apply inline-flex items-center justify-center cursor-pointer rounded-full px-4 py-2 text-sm font-semibold text-slate-600 underline decoration-slate-300 decoration-2 underline-offset-4 transition-colors hover:text-rose-700 hover:decoration-rose-500 focus-visible:ring-4 focus-visible:ring-rose-200 focus-visible:outline-none;
+    }
+
+    /* Outer relative wrapper */
+    .floating-field {
+      @apply relative;
+    }
+
+    /* Input styling with peer mechanics */
+    .floating-input {
+      @apply mt-0.5 w-full rounded p-3 border-gray-300 shadow-sm sm:text-sm;
+    }
+
+    /* Floating label */
+    .floating-label {
+      @apply absolute inset-y-0 inset-s-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5;
+    }
+
+    .select-label {
+      @apply text-sm font-medium text-gray-700;
+    }
+    .select-option {
+      @apply mt-0.5 w-full p-3 rounded border-gray-300 shadow-sm sm:text-sm;
+    }
+  }
+}

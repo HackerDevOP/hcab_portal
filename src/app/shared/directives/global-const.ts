@@ -1,9 +1,10 @@
 export const BaseUrl =
-  'https://healthcareappointmentbookingportalapi-dvcuaqb6a3bwhha7.westus3-01.azurewebsites.net/api';
+  'https://localhost:7222/api';
 
 export const Api_EndPoints = {
   Appointments: '/Appointments',
   Auth: '/Auth/login',
+  Register:'/Auth/Register',
   Doctors: '/Doctors',
   DoctorSchedules: '/DoctorSchedules',
   MedicalRecords: '/MedicalRecords',
@@ -35,3 +36,13 @@ export const AppKeys = {
 export const SpecializationHeader = ['Specialization', 'Description', 'Actions'];
 
 export const UserHeader = ['User', 'Contact', 'Role', 'Actions'];
+
+export const daysOfWeek = [
+  { value: 1, label: 'Monday (1)' },
+  { value: 2, label: 'Tuesday (2)' },
+  { value: 3, label: 'Wednesday (3)' },
+  { value: 4, label: 'Thursday (4)' },
+  { value: 5, label: 'Friday (5)' },
+  { value: 6, label: 'Saturday (6)' },
+  { value: 0, label: 'Sunday (0)' },
+];

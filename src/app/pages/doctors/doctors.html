@@ -1,23 +1,25 @@
 <div class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased p-4 sm:p-6 lg:p-8">
   <div class="max-w-7xl mx-auto space-y-6">
-    <!-- Header -->
-    <div
-      class="flex flex-col sm:flex-row sm:items-center justify-between bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-xs gap-4"
-    >
-      <div>
-        <h1 class="text-xl font-bold text-slate-900">Doctor Profile Management</h1>
-        <p class="text-xs text-slate-500">
-          Configure medical credentials, fees, and doctor profiles (IDoctorReq CRUD)
-        </p>
+    @if (logged?.role === 'Doctor' || logged?.role === 'Admin') {
+      <!-- Header -->
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-xs gap-4"
+      >
+        <div>
+          <h1 class="text-xl font-bold text-slate-900">Doctor Profile Management</h1>
+          <p class="text-xs text-slate-500">
+            Configure medical credentials, fees, and doctor profiles
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span
+            class="text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1.5 rounded-xl border border-teal-100"
+          >
+            Total Doctors: <strong>4</strong>
+          </span>
+        </div>
       </div>
-      <div class="flex items-center gap-3">
-        <span
-          class="text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1.5 rounded-xl border border-teal-100"
-        >
-          Total Doctors: <strong>4</strong>
-        </span>
-      </div>
-    </div>
+    }
 
     <!-- Side-by-Side Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -32,119 +34,80 @@
             </div>
             <h2 class="font-bold text-slate-900 text-base">Add / Edit Doctor Profile</h2>
           </div>
-          <span class="text-xs text-slate-400 font-medium font-mono">IDoctorReq</span>
         </div>
 
-        <form class="space-y-4">
+        <form (submit)="upsert($event)" novalidate class="space-y-4">
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label
-                class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-                >Doctor ID <span class="text-red-500">*</span></label
-              >
-              <input
-                type="text"
-                placeholder="DOC-012"
-                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
+              <label for="Doctor ID " class="floating-field">
+                <input
+                  [formField]="doctorForm.doctorId"
+                  type="text"
+                  id="Doctor ID "
+                  placeholder=""
+                  class="peer floating-input"
+                />
+                <span class="floating-label"> Doctor ID </span>
+              </label>
+              <app-error-message [control]="doctorForm.doctorId()" />
             </div>
             <div>
-              <label
-                class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-                >Specialization ID <span class="text-red-500">*</span></label
-              >
-              <select
-                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-              >
-                <option value="SPEC-001">SPEC-001 (Cardiology)</option>
-                <option value="SPEC-002">SPEC-002 (Neurology)</option>
-                <option value="SPEC-003">SPEC-003 (Orthopedics)</option>
-                <option value="SPEC-004">SPEC-004 (Pediatrics)</option>
+              <select [formField]="doctorForm.specializationId" class="floating-input capitalize">
+                <option selected disabled value="">---select specialization---</option>
+                @for (
+                  specialization of specializationService.loadSpecialization.value()?.result;
+                  track $index
+                ) {
+                  <option [value]="specialization.specializationId">
+                    {{ specialization.name }}
+                  </option>
+                }
               </select>
+              <app-error-message [control]="doctorForm.specializationId()" />
             </div>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-              >License Number <span class="text-red-500">*</span></label
-            >
-            <input
-              type="text"
-              placeholder="MD-LIC-98421-NY"
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-            />
+            <label for="License Number" class="floating-field">
+              <input
+                [formField]="doctorForm.licenseNumber"
+                type="text"
+                id="License Number"
+                placeholder=""
+                class="peer floating-input"
+              />
+              <span class="floating-label"> License Number </span>
+            </label>
+            <app-error-message [control]="doctorForm.licenseNumber()" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label
-                class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-                >Consultation Fee ($) <span class="text-red-500">*</span></label
-              >
-              <div class="relative">
-                <span class="absolute left-3.5 top-2.5 text-xs text-slate-400 font-semibold"
-                  >$</span
-                >
+              <label for="Consultation" class="floating-field">
                 <input
+                  [formField]="doctorForm.consultationFee"
                   type="number"
-                  min="0"
-                  step="5"
-                  placeholder="150"
-                  value="150"
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-7 pr-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  id="Consultation"
+                  placeholder=""
+                  class="peer floating-input"
                 />
-              </div>
-            </div>
-            <div>
-              <label
-                class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-                >Experience (Years) <span class="text-red-500">*</span></label
-              >
-              <div class="relative">
-                <input
-                  type="number"
-                  min="0"
-                  max="60"
-                  placeholder="14"
-                  value="14"
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-                />
-                <span class="absolute right-3.5 top-2.5 text-xs text-slate-400 font-medium"
-                  >yrs</span
-                >
-              </div>
+                <span class="floating-label"> Consultation Fee </span>
+              </label>
+              <app-error-message [control]="doctorForm.consultationFee()" />
             </div>
           </div>
 
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1"
-              >Bio <span class="text-red-500">*</span></label
-            >
-            <textarea
-              rows="4"
-              placeholder="Board-certified specialist with extensive expertise in interventional cardiology and preventative vascular healthcare."
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
-            ></textarea>
-          </div>
-
-          <div class="pt-2 flex gap-3">
-            <button
-              type="button"
-              class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-medium py-3 rounded-xl shadow-sm transition text-sm"
-            >
-              Save Doctor Profile
+          <div class="pt-2 flex justify-end gap-3">
+            <button type="submit" class="btn-pill">
+              {{ isEdit() ? 'Update Doctor Profile' : 'Save Doctor Profile' }}
             </button>
-            <button
-              type="reset"
-              class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium px-4 py-3 rounded-xl transition text-sm"
-            >
-              Cancel
-            </button>
+            <button (click)="clear()" type="button" class="btn-link">Cancel</button>
           </div>
         </form>
       </div>
 
       <!-- RIGHT: Static Table List -->
+
       <div
         class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
       >
@@ -154,227 +117,72 @@
           <h3 class="font-bold text-slate-900 text-sm">Doctor Directory</h3>
           <input
             type="text"
-            placeholder="Filter by Doctor, License, Specialization..."
+            [value]="userEmailId()"
+            (input)="userEmailId.set($any($event.target).value)"
+            placeholder="Find doctor Id by Email-Id"
             class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500 w-48 sm:w-64"
           />
         </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr
-                class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500"
-              >
-                <th class="py-3 px-4">Doctor & License</th>
-                <th class="py-3 px-4">Specialization</th>
-                <th class="py-3 px-4">Fee & Exp</th>
-                <th class="py-3 px-4">Bio</th>
-                <th class="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-sm">
-              <!-- Doctor 1 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-40">
-                  <p
-                    class="font-bold text-slate-900 font-mono text-xs bg-teal-50 px-2 py-0.5 rounded-md inline-block"
-                  >
-                    DOC-012
-                  </p>
-                  <p class="text-[11px] text-slate-500 mt-1 font-mono">Lic: MD-98421-NY</p>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <span
-                    class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-100"
-                  >
-                    SPEC-001
-                  </span>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Cardiology</p>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-bold text-slate-900 text-xs">$150.00</p>
-                  <span
-                    class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md inline-block mt-0.5"
-                  >
-                    14 yrs exp
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                    Board-certified specialist with extensive expertise in interventional cardiology
-                    and preventative care.
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-24">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Doctor 2 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-40">
-                  <p
-                    class="font-bold text-slate-900 font-mono text-xs bg-teal-50 px-2 py-0.5 rounded-md inline-block"
-                  >
-                    DOC-005
-                  </p>
-                  <p class="text-[11px] text-slate-500 mt-1 font-mono">Lic: MD-66419-CA</p>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <span
-                    class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-cyan-50 text-cyan-700 border border-cyan-100"
-                  >
-                    SPEC-002
-                  </span>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Neurology</p>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-bold text-slate-900 text-xs">$175.00</p>
-                  <span
-                    class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md inline-block mt-0.5"
-                  >
-                    11 yrs exp
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                    Consultant neurologist focusing on complex migraine disorders, stroke recovery,
-                    and epilepsy therapies.
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-24">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Doctor 3 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-40">
-                  <p
-                    class="font-bold text-slate-900 font-mono text-xs bg-teal-50 px-2 py-0.5 rounded-md inline-block"
-                  >
-                    DOC-018
-                  </p>
-                  <p class="text-[11px] text-slate-500 mt-1 font-mono">Lic: MD-31908-TX</p>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <span
-                    class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-100"
-                  >
-                    SPEC-003
-                  </span>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Orthopedics</p>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-bold text-slate-900 text-xs">$200.00</p>
-                  <span
-                    class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md inline-block mt-0.5"
-                  >
-                    18 yrs exp
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                    Senior orthopedic surgeon specializing in robotic joint replacements and sports
-                    trauma arthroscopy.
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-24">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Doctor 4 -->
-              <tr class="hover:bg-slate-50/60 transition">
-                <td class="py-3.5 px-4 align-top w-40">
-                  <p
-                    class="font-bold text-slate-900 font-mono text-xs bg-teal-50 px-2 py-0.5 rounded-md inline-block"
-                  >
-                    DOC-023
-                  </p>
-                  <p class="text-[11px] text-slate-500 mt-1 font-mono">Lic: MD-55219-IL</p>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <span
-                    class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-100"
-                  >
-                    SPEC-004
-                  </span>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Pediatrics</p>
-                </td>
-                <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                  <p class="font-bold text-slate-900 text-xs">$120.00</p>
-                  <span
-                    class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md inline-block mt-0.5"
-                  >
-                    9 yrs exp
-                  </span>
-                </td>
-                <td class="py-3.5 px-4 align-top">
-                  <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                    Pediatrician dedicated to neonatal care, child immunizations, and preventive
-                    childhood developmental health.
-                  </p>
-                </td>
-                <td class="py-3.5 px-4 text-right align-top w-24">
-                  <div class="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-600 transition"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        @if (doctorService.loadDoctors.isLoading()) {
+          <app-loading [fullScreen]="false" [message]="message()" />
+        }
+        @if (doctor()) {
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr
+                  class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                >
+                  <th class="py-3 px-4">Doctor & License</th>
+                  <th class="py-3 px-4">Specialization</th>
+                  <th class="py-3 px-4">Fee</th>
+                  <!-- <th class="py-3 px-4 text-right">Actions</th> -->
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                <!-- Doctor 1 -->
+                @for (doctor of doctorService.loadDoctors.value()?.result; track doctor.doctorId) {
+                  <tr class="hover:bg-slate-50/60 transition">
+                    <td class="py-3.5 px-4 align-top w-40">
+                      <p
+                        (click)="edit(doctor)"
+                        class="text-[15px] hover:underline inline-block capitalize cursor-pointer mt-1  text-gray-600"
+                      >
+                        {{ doctor.doctorNavigation.firstName }} {{ doctor.doctorNavigation.lastName }}
+                      </p>
+                      <p class="bg-gray-600 text-[10px] rounded-md px-1 font-mono text-white">{{ doctor.licenseNumber }}</p>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <p class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
+                        {{ doctor.specialization.description }}
+                      </p>
+                    </td>
+                    <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                      <span class="font-bold text-slate-900 text-xs">
+                        {{ doctor.consultationFee | currency: 'INR' }}
+                      </span>
+                    </td>
+                    @if (logged?.role === 'Admin') {
+                      <td class="py-3.5 px-4 text-right align-top w-24">
+                        <div class="flex items-center justify-end gap-2">
+                          <button
+                            (click)="delete(doctor.doctorId)"
+                            type="button"
+                            class="btn-remove"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <app-empty-state />
+        }
       </div>
     </div>
   </div>

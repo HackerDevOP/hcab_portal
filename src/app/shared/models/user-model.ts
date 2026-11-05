@@ -66,17 +66,17 @@ export interface MedicalRecord {
   patient: any;
 }
 
-export interface IUserReq {
+export interface IUserReq extends IUserUpdate {
   userId: string;
   email: string;
   password: string;
   firstName: string;
   lastName: string;
   phoneNumber: string;
-  role: string;
+  role: 'Patient' | 'Doctor' | 'Admin' | string;
 }
 
-export const initUser: IUserReq = {
+export const initialUserReq: IUserReq={
   userId: '',
   email: '',
   password: '',
@@ -84,7 +84,31 @@ export const initUser: IUserReq = {
   lastName: '',
   phoneNumber: '',
   role: 'Patient',
+  isActive: false
+}
+
+export const initUserUpdate: IUserUpdate = {
+  isActive: false,
+  userId: '',
+  email: '',
+  phoneNumber: '',
+  role:''
 };
+
+export interface IUserUpdate{
+  isActive: boolean;
+  userId: string;
+  email: string;
+  phoneNumber: string;
+  role:string;
+}
+
+export const userUpdateSchema = schema<IUserUpdate>((root)=>{
+  required(root.isActive, {message:'Required'}),
+  required(root.userId, {message:'Required'})
+  required(root.email, {message:'Required'})
+  required(root.phoneNumber, {message:'Required'})
+})
 
 export const userSchema = schema<IUserReq>((root) => {
   (required(root.email, { message: 'E-mail is required' }),

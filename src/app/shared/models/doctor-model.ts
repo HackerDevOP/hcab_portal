@@ -1,3 +1,5 @@
+import { min, minLength, required, schema } from '@angular/forms/signals';
+
 export interface IDoctorRes {
   status: boolean;
   result: Doctor[];
@@ -8,9 +10,7 @@ export interface Doctor {
   doctorId: string;
   specializationId: string;
   licenseNumber: string;
-  bio: string;
   consultationFee: number;
-  yearsOfExperience: number;
   appointments: Appointment[];
   doctorNavigation: DoctorNavigation;
   doctorSchedules: DoctorSchedule[];
@@ -81,12 +81,24 @@ export interface Specialization {
   doctors: any[];
 }
 
-
 export interface IDoctorReq {
-  doctorId: string
-  specializationId: string
-  licenseNumber: string
-  bio: string
-  consultationFee: number
-  yearsOfExperience: number
+  doctorId: string;
+  specializationId: string;
+  licenseNumber: string;
+  consultationFee: number;
 }
+
+export const initDoctor: IDoctorReq = {
+  doctorId: '',
+  specializationId: '',
+  licenseNumber: '',
+  consultationFee: NaN,
+};
+
+export const doctorSchema = schema<IDoctorReq>((root) => {
+  (required(root.specializationId, { message: 'Specialization is required' }),
+    required(root.licenseNumber, { message: 'License number is required' }),
+    minLength(root.licenseNumber, 3, { message: 'License number must be at least 3 characters' }),
+    required(root.consultationFee, { message: 'Consultation fee is required' }),
+    min(root.consultationFee, 0, { message: 'Consultation fee cannot be negative' }));
+});

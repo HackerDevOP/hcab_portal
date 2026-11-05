@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth/auth-guard';
+import { roleGuard } from './core/guards/role/role-guard';
 
 export const routes: Routes = [
   {
@@ -32,25 +33,30 @@ export const routes: Routes = [
       {
         path: 'doctors', // Removed leading slash
         loadComponent: () => import('./pages/doctors/doctors').then((m) => m.Doctors),
+        canActivate: [roleGuard(['Admin', 'Doctor'])],
       },
       {
         path: 'doctor-schedules', // Removed leading slash
         loadComponent: () =>
           import('./pages/doctor-schedules/doctor-schedules').then((m) => m.DoctorSchedules),
+        canActivate: [roleGuard(['Admin', 'Doctor'])],
       },
       {
         path: 'medical-records', // Removed leading slash
         loadComponent: () =>
           import('./pages/medical-records/medical-records').then((m) => m.MedicalRecords),
+        canActivate: [roleGuard(['Admin', 'Doctor'])],
       },
       {
         path: 'specializations', // Removed leading slash
         loadComponent: () =>
           import('./pages/specializations/specializations').then((m) => m.Specializations),
+        canActivate: [roleGuard(['Admin', 'Doctor'])],
       },
       {
         path: 'users', // Removed leading slash
         loadComponent: () => import('./pages/users/users').then((m) => m.Users),
+        canActivate: [roleGuard(['Admin'])],
       },
       {
         path: '**',

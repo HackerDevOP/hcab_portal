@@ -1,4 +1,4 @@
-export function get(key: string) {
+export function get(key: string){
   const storage = localStorage.getItem(key);
   return storage ? JSON.parse(storage) : null;
 }
